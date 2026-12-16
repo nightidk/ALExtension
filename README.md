@@ -85,10 +85,6 @@ npm test
 
 Тесты используют локальную страницу и синтетические дорожки. Скриншоты сохраняются в `test-results/`. Отдельный сетевой тест `python tests/live.py bunny 360` запускается вручную с временным профилем.
 
-### Выпуск версии
-
-[GitHub Actions](https://github.com/nightidk/ALExtension/actions/workflows/ci.yml) проверяет код, запускает тесты и сохраняет обе сборки при отправке изменений и в pull request. Для релиза обновите версию в `extension/manifest.json`, `package.json` и `package-lock.json`. Отправьте тег вида `v1.0.0` на проверенный коммит. Если версия совпадает с тегом, GitHub Actions публикует протестированные архивы и контрольные суммы в Releases.
-
 ### Зависимости
 
 В комплект входит [Mediabunny 1.66.8](https://www.npmjs.com/package/mediabunny/v/1.66.8) под [MPL 2.0](extension/mediabunny-LICENSE.txt). CI сверяет встроенную библиотеку и текст лицензии с пакетом из npm. Профили плеера сверены с [исходным кодом yt-dlp](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_base.py).
