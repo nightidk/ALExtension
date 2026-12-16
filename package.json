@@ -1,0 +1,12 @@
+{
+  "name": "aniload",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "python package_extension.py",
+    "test": "node tests/streams.cjs && python tests/browser.py && python tests/mux.py"
+  },
+  "dependencies": {
+    "mediabunny": "1.66.8"
+  }
+}

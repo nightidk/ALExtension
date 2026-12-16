@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Test and package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reject tracked local files
+        run: |
+          git ls-files -ci --exclude-standard
+          test -z "$(git ls-files -ci --exclude-standard)"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify the bundled media library
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          cmp node_modules/mediabunny/dist/bundles/mediabunny.min.cjs extension/mediabunny.js
+          cmp node_modules/mediabunny/LICENSE extension/mediabunny-LICENSE.txt
+      - name: Install browser and media test dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y ffmpeg
+      - name: Check JavaScript and run offline tests
+        run: |
+          for script in extension/*.js; do node --check "$script"; done
+          npm test
+      - name: Build Chromium and Firefox packages
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            python package_extension.py "$GITHUB_REF_NAME"
+          else
+            python package_extension.py
+          fi
+          cd dist
+          sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: AniLoad
+          path: |
+            dist/AniLoad-*.zip
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish GitHub release
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: AniLoad
+          path: dist
+      - name: Publish tested archives
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --check SHA256SUMS
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "AniLoad $version" --generate-notes \
+            --notes "Для Vivaldi, Chrome и Edge скачайте AniLoad-$version.zip. Для Firefox используйте AniLoad-$version-Firefox.zip. Распакуйте архив и откройте README.md." \
+            "AniLoad-$version.zip" "AniLoad-$version-Firefox.zip" SHA256SUMS

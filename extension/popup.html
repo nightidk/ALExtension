@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>AniLoad</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="controls.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img width="38" height="38" src="logo.svg" alt="">AniLoad
+    <button id="folder" aria-label="Открыть папку загрузок" title="Открыть папку загрузок">
+      <svg viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/></svg>
+    </button>
+  </header>
+  <main hidden>
+    <div class="cover">
+      <img id="thumbnail" alt="" referrerpolicy="no-referrer">
+      <span id="duration"></span>
+    </div>
+    <h1></h1>
+    <div id="channel"></div>
+    <label>
+      <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 3v18M17 3v18M2 9h5m10 0h5M2 15h5m10 0h5"/></svg>
+      <span id="format"></span>
+      <span id="quality"></span>
+      <svg class="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
+      <select aria-label="Формат и максимальное качество"></select>
+    </label>
+    <button id="download">
+      <svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M2 15v4q0 2 2 2h16q2 0 2-2v-4"/></svg>
+      <span id="label">Скачать</span>
+    </button>
+  </main>
+  <section hidden>
+    <h1>Откройте видео на YouTube</h1>
+    <p>На вкладке с роликом здесь появятся обложка, выбор качества и кнопка скачивания.</p>
+    <a target="_blank" rel="noopener" href="https://www.youtube.com/">Перейти на YouTube</a>
+  </section>
+  <div id="note" role="status"></div>
+</body>
+</html>

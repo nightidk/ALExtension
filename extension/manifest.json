@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "AniLoad",
+  "version": "1.0.0",
+  "description": "Скачивайте видео YouTube со звуком в MP4 или сохраняйте аудио в M4A.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAp5z62kXmKMyxkcYNOUrnBYRx0ZNi8oecXeMPWCVRUTTyDSDK+f+LG13Le1+Twa6nQkY7tACr7+ODU3r4UplZ4FYKo01IYXtwbdf9jnK8YFz+/f1+0JnQG+J8nELyxiIAYbTSyfGUpnyr+35enIJbPPEJLR0lmUctFdDbus9RV98uKrB9K8dUHKj3P95w4mK6ezqZrvO6yRT/o2eTIo69m93GaYZFvzum98HTkGTpNkCrla+my8O9AQrjtTsLRSWkVVejMDmRxXYaadVOxy4A33FuzQDl2rH1F590L0aeczbp9sq8TilvpeAGTkVE7cJ4g5Cw7NsCoLxFVcoHJpyZ7QIDAQAB",
+  "permissions": ["downloads", "offscreen", "storage"],
+  "host_permissions": ["https://www.youtube.com/*", "https://m.youtube.com/*", "https://youtube.com/*", "https://*.googlevideo.com/*"],
+  "icons": {"16":"16.png","32":"32.png","48":"48.png","128":"128.png"},
+  "action": {"default_title": "AniLoad", "default_popup": "popup.html"},
+  "background": {"service_worker": "background.js"},
+  "content_scripts": [{
+    "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*", "https://youtube.com/*"],
+    "js": ["controls.js", "player.js", "content.js"]
+  }]
+}

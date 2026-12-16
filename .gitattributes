@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+extension/mediabunny.js -text linguist-vendored
+extension/mediabunny-LICENSE.txt -text linguist-vendored

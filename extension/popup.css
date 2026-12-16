@@ -1,0 +1,29 @@
+:root { color-scheme: dark; background: #141418; color: #fafafa; font: 15px/1.35 "Segoe UI", sans-serif; }
+body { margin: 0; width: 380px; padding: 11px 14px 14px; box-sizing: border-box; font: inherit; }
+header, button, label, a { display: flex; align-items: center; gap: 12px; }
+header { font: 800 26px/1.2 "Segoe UI Variable Display", "Segoe UI", sans-serif; letter-spacing: -.8px; gap: 8px; margin-bottom: 15px; }
+button, select, a { border: 0; color: inherit; font: inherit; cursor: pointer; }
+button, a, label { justify-content: center; height: 46px; border-radius: 10px; font-size: 17px; font-weight: 600; }
+svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#folder { width: 40px; height: 38px; margin: 0 -4px 0 auto; color: #bcbcc2; background: none; }
+#folder svg { width: 29px; height: 29px; stroke-width: 1.8; }
+#folder:hover, label:hover { background: #323237; color: white; }
+.cover { position: relative; overflow: hidden; aspect-ratio: 16/9; border-radius: 12px; background: #26262b url(logo.svg) center/50px no-repeat; }
+#thumbnail { width: 100%; height: 100%; object-fit: cover; }
+#duration { position: absolute; right: 6px; bottom: 8px; background: #000c; padding: 2px 6px; border-radius: 5px; font-variant-numeric: tabular-nums; }
+:empty:is(#duration, #note, #channel) { display: none; }
+h1 { font-size: 19px; line-height: 1.25; margin: 11px 2px 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#channel { margin: 2px 2px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#channel, p, #note { color: #b4b4bc; }
+label { position: relative; background: #28282d; padding: 0 12px; margin-top: 8px; }
+select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+#quality { margin-left: auto; }
+.chevron { width: 19px; stroke-width: 2.5; }
+#download, a { background: #d8143f; margin-top: 12px; width: 100%; text-decoration: none; font-size: 18px; }
+#download:enabled:hover, a:hover { background: #ea1745; }
+#download:disabled, select:disabled { cursor: progress; }
+#download:disabled { background: #9c1736; }
+:focus-visible, label:focus-within { outline: 2px solid white; outline-offset: 2px; }
+#note { margin-top: 10px; font-size: 14px; overflow-wrap: anywhere; }
+#note[data-state=error] { color: #ff91a7; }
+p { margin: 6px 2px 18px; }
