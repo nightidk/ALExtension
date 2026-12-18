@@ -93,3 +93,7 @@ The tests use a local page and generated media tracks. Screenshots go to `test-r
 ### Dependencies
 
 AniLoad bundles [Mediabunny 1.66.8](https://www.npmjs.com/package/mediabunny/v/1.66.8) under the [Mozilla Public License 2.0](extension/mediabunny-LICENSE.txt). CI compares the bundled library and license with the npm package. The player profiles were checked against the [yt-dlp source code](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_base.py).
+
+## License
+
+© 2026 nightidk. AniLoad is licensed under the [Mozilla Public License 2.0](LICENSE) (`MPL-2.0`). The source code for each published version is available under its [release tag](https://github.com/nightidk/ALExtension/tags).

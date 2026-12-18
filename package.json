@@ -1,6 +1,7 @@
 {
   "name": "aniload",
   "version": "1.0.1",
+  "license": "MPL-2.0",
   "private": true,
   "scripts": {
     "build": "python package_extension.py",

@@ -91,3 +91,7 @@ npm test
 ### Зависимости
 
 В комплект входит [Mediabunny 1.66.8](https://www.npmjs.com/package/mediabunny/v/1.66.8) под [MPL 2.0](extension/mediabunny-LICENSE.txt). CI сверяет встроенную библиотеку и текст лицензии с пакетом из npm. Профили плеера сверены с [исходным кодом yt-dlp](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_base.py).
+
+## Лицензия
+
+© 2026 nightidk. Исходный код AniLoad распространяется на условиях [Mozilla Public License 2.0](LICENSE) (`MPL-2.0`). Исходники каждой опубликованной версии доступны по соответствующему [тегу релиза](https://github.com/nightidk/ALExtension/tags).
