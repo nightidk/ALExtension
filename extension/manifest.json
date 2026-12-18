@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AniLoad",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Скачивайте видео YouTube со звуком в MP4 или сохраняйте аудио в M4A.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAp5z62kXmKMyxkcYNOUrnBYRx0ZNi8oecXeMPWCVRUTTyDSDK+f+LG13Le1+Twa6nQkY7tACr7+ODU3r4UplZ4FYKo01IYXtwbdf9jnK8YFz+/f1+0JnQG+J8nELyxiIAYbTSyfGUpnyr+35enIJbPPEJLR0lmUctFdDbus9RV98uKrB9K8dUHKj3P95w4mK6ezqZrvO6yRT/o2eTIo69m93GaYZFvzum98HTkGTpNkCrla+my8O9AQrjtTsLRSWkVVejMDmRxXYaadVOxy4A33FuzQDl2rH1F590L0aeczbp9sq8TilvpeAGTkVE7cJ4g5Cw7NsCoLxFVcoHJpyZ7QIDAQAB",
   "permissions": ["downloads", "offscreen", "storage"],

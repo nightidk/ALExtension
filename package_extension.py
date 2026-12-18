@@ -46,13 +46,16 @@ def build(firefox=False):
         manifest["permissions"].remove("offscreen")
         manifest["background"] = {"scripts": ["mediabunny.js", "mux.js", "background.js"]}
         manifest["browser_specific_settings"] = {
-            "gecko": {"id": "aniload@extension.local", "strict_min_version": "121.0"}
+            "gecko": {
+                "id": "aniload@extension.local",
+                "strict_min_version": "140.0",
+                "data_collection_permissions": {
+                    "required": ["browsingActivity", "websiteContent"]
+                },
+            }
         }
     archive = DIST / f"AniLoad-{manifest['version']}{suffix}.zip"
     with ZipFile(archive, "w") as out:
-        write_entry(out, "README.md", (ROOT / "README.md").read_bytes())
-        for preview in ("docs/popup.png", "docs/inline.png"):
-            write_entry(out, preview, (ROOT / preview).read_bytes())
         for filename in FILES:
             path = EXT / filename
             if path.is_symlink() or not path.is_file():
@@ -60,14 +63,16 @@ def build(firefox=False):
             data = path.read_bytes()
             if firefox and filename == "manifest.json":
                 data = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
-            write_entry(out, "extension/" + filename, data)
+            write_entry(out, filename, data)
     with ZipFile(archive) as check:
         assert check.testzip() is None
-        assert json.loads(check.read("extension/manifest.json")) == manifest
+        if check.namelist() != list(FILES) or any("/" in name or "\\" in name for name in check.namelist()):
+            raise ValueError(f"Expected only extension files at the root of {archive.name}")
+        assert json.loads(check.read("manifest.json")) == manifest
         scripts = manifest["background"]["scripts"] if firefox else [manifest["background"]["service_worker"]]
         for file in [*scripts, *manifest["icons"].values(), manifest["action"]["default_popup"],
                      *manifest["content_scripts"][0]["js"]]:
-            assert "extension/" + file in check.namelist()
+            assert file in check.namelist()
     print(archive.name, manifest["background"])
     return archive
 
