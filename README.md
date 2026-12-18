@@ -2,10 +2,11 @@
   <img src="extension/128.png" width="76" alt="">
 </p>
 <h1 align="center">AniLoad</h1>
+<p align="center"><strong>Русский</strong> · <a href="README.en.md">English</a></p>
 <p align="center">Видео YouTube со звуком в MP4 и отдельные аудиодорожки в M4A</p>
 <p align="center">
   <a href="https://github.com/nightidk/ALExtension/actions/workflows/ci.yml"><img src="https://github.com/nightidk/ALExtension/actions/workflows/ci.yml/badge.svg?branch=main" alt="Проверки main"></a>
-  <a href="https://github.com/nightidk/ALExtension/releases/latest"><img src="https://img.shields.io/github/v/release/nightidk/ALExtension?color=d8143f&label=релиз" alt="Последний релиз"></a>
+  <a href="https://github.com/nightidk/ALExtension/releases/latest"><img src="https://img.shields.io/github/v/release/nightidk/ALExtension?color=d8143f&amp;label=%D1%80%D0%B5%D0%BB%D0%B8%D0%B7" alt="Последний релиз"></a>
 </p>
 <p align="center">
   <a href="https://github.com/nightidk/ALExtension/releases/latest"><strong>Скачать расширение</strong></a> ·
